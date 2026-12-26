@@ -269,6 +269,48 @@
     .about-skills { grid-template-columns: 1fr; }
     .result-chip { flex: 1 1 100% !important; }
   }
+
+  /* ── HABILIDADES (nueva sección, separada de Sobre mí) ── */
+  #habilidades { padding: 7rem 3rem; background: var(--white); position: relative; }
+  .skills-inner { max-width: 900px; margin: 0 auto; }
+
+  /* ── PASOS dentro de una tarjeta de proyecto (historia en 3 o 2 pasos) ── */
+  .step-list { display: flex; flex-direction: column; gap: 1.4rem; margin: 1.4rem 0 1.6rem; }
+  .step-row { display: flex; gap: 1.1rem; align-items: center; }
+  .step-num {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.7rem; line-height: 1;
+    color: #C4B5F4; width: 2rem; flex-shrink: 0;
+  }
+  .step-media {
+    width: 110px; height: 110px; border-radius: 14px; overflow: hidden; flex-shrink: 0;
+    background: linear-gradient(135deg, rgba(196,181,244,0.22), rgba(168,200,240,0.18));
+    border: 1px solid rgba(196,181,244,0.35);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .step-media img, .step-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .step-placeholder { font-size: 0.6rem; color: #9080C0; text-align: center; padding: 0.4rem; line-height: 1.3; font-weight: 600; letter-spacing: 0.3px; }
+  .step-text h4 { font-size: 0.92rem; font-weight: 600; margin-bottom: 0.25rem; color: var(--dark); }
+  .step-text p { font-size: 0.8rem; line-height: 1.55; color: rgba(10,10,18,0.65); }
+
+  /* Entrada alternada: paso 1 desde la izquierda, paso 2 desde la derecha, paso 3 desde la izquierda... */
+  .step-row.reveal-step {
+    opacity: 0;
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .step-row.reveal-step:nth-child(odd)  { transform: translateX(-60px); }
+  .step-row.reveal-step:nth-child(even) { transform: translateX(60px); }
+  .step-row.reveal-step.visible { opacity: 1; transform: translateX(0); }
+
+  @media (max-width: 600px) {
+    #habilidades { padding: 4rem 1.5rem; }
+    .step-row { gap: 0.8rem; }
+    .step-media { width: 80px; height: 80px; border-radius: 12px; }
+    .step-num { font-size: 1.3rem; width: 1.5rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .step-row.reveal-step { opacity: 1; transform: none; }
+  }
+
 </style>
 </head>
 <body>
@@ -276,8 +318,9 @@
 <nav>
   <div class="nav-logo">TR</div>
   <div class="nav-links">
-    <a href="#sobre-mi">Sobre mí</a>
     <a href="#proyectos">Proyectos</a>
+    <a href="#habilidades">Habilidades</a>
+    <a href="#sobre-mi">Sobre mí</a>
     <a href="#contacto">Contacto</a>
   </div>
 </nav>
@@ -291,38 +334,6 @@
   </div>
 </section>
 
-<!-- SOBRE MÍ -->
-<section id="sobre-mi">
-  <canvas class="about-canvas-bg" id="aboutCanvas"></canvas>
-  <div class="about-inner">
-    <p class="section-label reveal">Sobre mí</p>
-    <h2 class="section-title reveal">QUIÉN SOY</h2>
-    <div class="about-card reveal">
-      <p>Soy profesional en mercadeo y comunicación con más de 5 años de experiencia en entornos B2B y B2C. Me especializo en crear campañas y eventos 360° de principio a fin: desde la definición de la estrategia y los KPI hasta la gestión de piezas gráficas, impresos, merch, logística y agencias; la comunicación durante el evento o la campaña, la revisión de métricas y el análisis final de resultados.</p>
-      <br>
-      <p>Mi experiencia en entornos muy distintos —retail, industria, cultura y pequeños negocios— me ha dado una comprensión amplia de la identidad de marca y de cómo adaptarla a contextos muy diferentes. Soy estructurada, orientada a resultados y con una fuerte sensibilidad creativa, lo que me permite crear campañas frescas y atractivas enfocadas en cumplir objetivos. Trabajo con el ecosistema de diseño y edición de Adobe y uso IA generativa para producir contenido visual de alta calidad. Mi lengua materna es el español y tengo nivel intermedio de francés e inglés.</p>
-    </div>
-    <div class="about-skills reveal">
-      <div class="skill-pill">
-        <div class="skill-cat">Diseño y edición</div>
-        <div class="skill-items">Adobe Ps · Ai · Ae · Premiere · Canva · CapCut · Blender</div>
-      </div>
-      <div class="skill-pill">
-        <div class="skill-cat">IA generativa</div>
-        <div class="skill-items">Midjourney · Gemini · Magnific · Runway</div>
-      </div>
-      <div class="skill-pill">
-        <div class="skill-cat">Analítica</div>
-        <div class="skill-items">Google Analytics · Meta Ads · Looker · Tableau · Excel</div>
-      </div>
-      <div class="skill-pill">
-        <div class="skill-cat">Idiomas</div>
-        <div class="skill-items">Español (nativo) · Inglés B1 · Francés B1</div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- PROYECTOS -->
 <section id="proyectos">
   <div class="projects-header" style="max-width:1100px; margin:0 auto 4rem; padding:0 3rem;">
@@ -332,57 +343,75 @@
 
   <div class="projects-grid" style="max-width:1100px; margin:0 auto; padding:0 3rem; display:flex; flex-direction:column; gap:4rem;">
 
-    <!-- CATÁLOGOS DIGITALES — info arriba, dos videos -->
+    <!-- BIANCA & DRU — Creación de entorno digital (historia en 3 pasos) -->
     <div class="project-card reveal" style="border-radius:28px; overflow:hidden;">
-      <div style="padding:2.5rem; display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1.5rem;">
-        <div style="max-width:560px;">
-          <p class="project-type">Catálogos digitales · Web · E-commerce</p>
-          <h3 class="project-title" style="margin-bottom:1.5rem;">CATÁLOGOS DIGITALES</h3>
-          <p style="font-size:0.72rem; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:#9080C0; margin-bottom:0.4rem;">Bianka &amp; Dru · Tienda de streetwear</p>
-          <p style="font-size:0.88rem; line-height:1.7; color:rgba(10,10,18,0.7);">Catálogos digitales pensados para celular que reemplazan el clásico PDF: productos organizados por categoría, con precios, tallas y colores, buscador y un botón de compra directa por WhatsApp en cada producto, para que el cliente pase de mirar a comprar en un solo toque.</p>
-        </div>
-        <div style="display:flex; flex-wrap:wrap; gap:0.5rem; max-width:300px;">
-          <span style="font-size:0.7rem; padding:0.3rem 0.8rem; border-radius:100px; background:rgba(196,181,244,0.15); border:1px solid rgba(196,181,244,0.3); color:#7060B0;">Mobile-first</span><span style="font-size:0.7rem; padding:0.3rem 0.8rem; border-radius:100px; background:rgba(196,181,244,0.15); border:1px solid rgba(196,181,244,0.3); color:#7060B0;">UX/UI</span><span style="font-size:0.7rem; padding:0.3rem 0.8rem; border-radius:100px; background:rgba(196,181,244,0.15); border:1px solid rgba(196,181,244,0.3); color:#7060B0;">Venta por WhatsApp</span><span style="font-size:0.7rem; padding:0.3rem 0.8rem; border-radius:100px; background:rgba(196,181,244,0.15); border:1px solid rgba(196,181,244,0.3); color:#7060B0;">Filtros de producto</span><span style="font-size:0.7rem; padding:0.3rem 0.8rem; border-radius:100px; background:rgba(196,181,244,0.15); border:1px solid rgba(196,181,244,0.3); color:#7060B0;">Diseño web</span>
-        </div>
-      </div>
-      <div class="catalog-videos" style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; padding:0 2.5rem 2.5rem;">
-        <div style="border-radius:18px; overflow:hidden; background:#000; aspect-ratio:4/3;">
-          <video autoplay muted loop playsinline style="width:100%; height:100%; object-fit:cover; display:block;" aria-label="Catálogo digital tienda de streetwear" poster="01.jpg">
-            <source src="02.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div style="border-radius:18px; overflow:hidden; background:#000; aspect-ratio:4/3;">
-          <video autoplay muted loop playsinline style="width:100%; height:100%; object-fit:cover; display:block;" aria-label="Catálogo digital Bianka &amp; Dru" poster="03.jpg">
-            <source src="04.mp4" type="video/mp4">
-          </video>
-        </div>
-      </div>
-    </div>
+      <div style="padding:2.5rem;">
+        <p class="project-type">Bianca &amp; Dru · Entorno digital</p>
+        <h3 class="project-title" style="margin-bottom:1.5rem;">CREACIÓN DE ENTORNO DIGITAL</h3>
 
-    <!-- CREACIÓN DE CONTENIDO — video izquierda, info derecha -->
-    <div class="project-card reveal" style="display:grid; grid-template-columns:1.15fr 0.85fr; border-radius:28px; overflow:hidden; min-height:480px;">
-      <div style="position:relative; background:#000; min-height:420px; display:flex; align-items:center; justify-content:center;">
-        <video autoplay muted loop playsinline controls style="width:100%; height:100%; object-fit:cover; display:block; position:absolute; inset:0;" aria-label="Reel de contenido Bianka &amp; Dru" poster="05.jpg">
-          <source src="06.mp4" type="video/mp4">
-        </video>
-      </div>
-      <div style="padding:2.5rem; display:flex; flex-direction:column; justify-content:space-between;">
-        <div>
-          <p class="project-type">Creación de contenido · Redes sociales</p>
-          <h3 class="project-title" style="margin-bottom:1.5rem;">CREACIÓN DE CONTENIDO</h3>
-          <p style="font-size:0.72rem; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:#9080C0; margin-bottom:0.4rem;">Bianka &amp; Dru</p>
-          <p style="font-size:0.88rem; line-height:1.7; color:rgba(10,10,18,0.7); margin-bottom:1.2rem;">Video corto para las redes de la marca: ideas de outfits, reels de styling y detalles de producto. Desde el concepto y la dirección de arte hasta la grabación, la edición y los textos en pantalla.</p>
-          <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
-            <span style="font-size:0.7rem; padding:0.3rem 0.8rem; border-radius:100px; background:rgba(196,181,244,0.15); border:1px solid rgba(196,181,244,0.3); color:#7060B0;">Reels</span><span style="font-size:0.7rem; padding:0.3rem 0.8rem; border-radius:100px; background:rgba(196,181,244,0.15); border:1px solid rgba(196,181,244,0.3); color:#7060B0;">TikTok</span><span style="font-size:0.7rem; padding:0.3rem 0.8rem; border-radius:100px; background:rgba(196,181,244,0.15); border:1px solid rgba(196,181,244,0.3); color:#7060B0;">Styling</span><span style="font-size:0.7rem; padding:0.3rem 0.8rem; border-radius:100px; background:rgba(196,181,244,0.15); border:1px solid rgba(196,181,244,0.3); color:#7060B0;">Edición de video</span><span style="font-size:0.7rem; padding:0.3rem 0.8rem; border-radius:100px; background:rgba(196,181,244,0.15); border:1px solid rgba(196,181,244,0.3); color:#7060B0;">Dirección de arte</span>
+        <div class="step-list">
+          <div class="step-row reveal-step">
+            <span class="step-num">01</span>
+            <div class="step-media"><span class="step-placeholder">Imagen<br>(editable desde Drive)</span></div>
+            <div class="step-text">
+              <h4>Catálogo digital</h4>
+              <p>Catálogo pensado para celular: categorías, precios y botón de compra directa por WhatsApp en cada producto.</p>
+            </div>
+          </div>
+          <div class="step-row reveal-step">
+            <span class="step-num">02</span>
+            <div class="step-media"><span class="step-placeholder">Foto de feed</span></div>
+            <div class="step-text">
+              <h4>Creación de contenido para redes</h4>
+              <p>Fotos y reels para el feed: outfits, producto y el día a día de la marca.</p>
+            </div>
+          </div>
+          <div class="step-row reveal-step">
+            <span class="step-num">03</span>
+            <div class="step-media"><span class="step-placeholder">Video / pieza</span></div>
+            <div class="step-text">
+              <h4>Estrategia comercial en TikTok</h4>
+              <p>Plan de contenido y venta por TikTok, desde cero.</p>
+            </div>
           </div>
         </div>
-        <div style="font-size:0.8rem; color:rgba(10,10,18,0.45); line-height:1.6; margin-top:1.5rem;">
-          Concepto · Grabación · Edición · Copy
+
+        <div style="display:flex; flex-wrap:wrap; gap:0.7rem; padding-top:1.5rem; border-top:1px solid rgba(196,181,244,0.2);">
+          <div class="result-chip"><span class="result-num">—</span><span class="result-label">Uso de la página web (pendiente)</span></div>
+          <div class="result-chip"><span class="result-num">600</span><span class="result-label">Nuevos seguidores TikTok · 1 mes · orgánico</span></div>
+          <div class="result-chip"><span class="result-num">+5%</span><span class="result-label">Incremento en ventas</span></div>
         </div>
       </div>
     </div>
 
-    <!-- LATINO GRAFF — video izquierda, info derecha -->
+    <!-- GG CLOTHES — Catálogo digital + contenido (sin resultados) -->
+    <div class="project-card reveal" style="border-radius:28px; overflow:hidden;">
+      <div style="padding:2.5rem;">
+        <p class="project-type">GG Clothes · Catálogo y contenido</p>
+        <h3 class="project-title" style="margin-bottom:1.5rem;">GG CLOTHES</h3>
+
+        <div class="step-list">
+          <div class="step-row reveal-step">
+            <span class="step-num">01</span>
+            <div class="step-media"><span class="step-placeholder">Imagen<br>(editable desde Drive)</span></div>
+            <div class="step-text">
+              <h4>Catálogo digital</h4>
+              <p>Catálogo pensado para celular: categorías, precios y botón de compra directa por WhatsApp.</p>
+            </div>
+          </div>
+          <div class="step-row reveal-step">
+            <span class="step-num">02</span>
+            <div class="step-media"><span class="step-placeholder">Foto de feed</span></div>
+            <div class="step-text">
+              <h4>Creación de contenido</h4>
+              <p>Fotos y videos mensuales para redes: producto, promociones y día a día.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LATINO GRAFF — sin cambios -->
     <div class="project-card reveal" style="display:grid; grid-template-columns:1fr 1fr; border-radius:28px; overflow:hidden; min-height:480px;">
       <div style="position:relative; background:#000; min-height:520px; display:flex; align-items:center; justify-content:center;">
         <video controls playsinline loop style="width:100%; height:100%; object-fit:contain; display:block; position:absolute; inset:0;">
@@ -411,109 +440,45 @@
       </div>
     </div>
 
-    <!-- MECÁNICO GOLEADOR — info izquierda, imagen derecha -->
-    <div class="project-card reveal" style="display:grid; grid-template-columns:1fr 1fr; border-radius:28px; overflow:hidden; min-height:480px;">
-      <div style="padding:2.5rem; display:flex; flex-direction:column; justify-content:space-between;">
-        <div>
-          <p class="project-type">Trade marketing · Campaña B2B</p>
-          <h3 class="project-title" style="margin-bottom:1.5rem;">MECÁNICO GOLEADOR</h3>
-          <p style="font-size:0.72rem; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:#9080C0; margin-bottom:0.4rem;">Grupo A Autopartes · 2024 – 2025</p>
-          <p style="font-size:0.88rem; line-height:1.7; color:rgba(10,10,18,0.7); margin-bottom:1.2rem;">Campaña B2B para recuperar participación de mercado incentivando a los mecánicos por la instalación de producto. Analicé el ticket promedio, diseñé la mecánica y gestioné impresos, logística y la coordinación con el equipo comercial.</p>
-          <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:1.5rem;">
-            <span style="font-size:0.7rem; padding:0.3rem 0.8rem; border-radius:100px; background:rgba(196,181,244,0.15); border:1px solid rgba(196,181,244,0.3); color:#7060B0;">Trade Marketing</span>
-            <span style="font-size:0.7rem; padding:0.3rem 0.8rem; border-radius:100px; background:rgba(196,181,244,0.15); border:1px solid rgba(196,181,244,0.3); color:#7060B0;">Material POP</span>
-            <span style="font-size:0.7rem; padding:0.3rem 0.8rem; border-radius:100px; background:rgba(196,181,244,0.15); border:1px solid rgba(196,181,244,0.3); color:#7060B0;">B2B</span>
-            <span style="font-size:0.7rem; padding:0.3rem 0.8rem; border-radius:100px; background:rgba(196,181,244,0.15); border:1px solid rgba(196,181,244,0.3); color:#7060B0;">Logística</span>
-          </div>
-          <p style="font-size:0.75rem; color:rgba(10,10,18,0.4); margin-bottom:1rem;">Presupuesto mensual gestionado: COP $52M</p>
-        </div>
-        <div style="display:flex; gap:0.7rem;">
-          <div class="result-chip" style="flex:1;"><span class="result-num">+10%</span><span class="result-label">Crecimiento en participación</span></div>
-        </div>
+  </div>
+</section>
+
+<!-- HABILIDADES -->
+<section id="habilidades">
+  <div class="skills-inner">
+    <p class="section-label reveal">Habilidades</p>
+    <h2 class="section-title reveal">HABILIDADES</h2>
+    <div class="about-skills reveal">
+      <div class="skill-pill">
+        <div class="skill-cat">Grabación y edición de contenido</div>
+        <div class="skill-items">CapCut · After Effects · Photoshop · Firefly</div>
       </div>
-      <div style="position:relative; min-height:480px; background:#f8f6ff; display:flex; align-items:center; justify-content:center; overflow:hidden;">
-        <img src="08.png" alt="Volante Mecánico Goleador" style="width:100%; height:100%; object-fit:contain; display:block; position:absolute; inset:0;">
+      <div class="skill-pill">
+        <div class="skill-cat">Estrategia y programación</div>
+        <div class="skill-items">Notion</div>
+      </div>
+      <div class="skill-pill">
+        <div class="skill-cat">Pauta</div>
+        <div class="skill-items">Meta Ads · TikTok Ads</div>
+      </div>
+      <div class="skill-pill">
+        <div class="skill-cat">Resultados</div>
+        <div class="skill-items">Google Analytics · Meta Business · TikTok Business</div>
       </div>
     </div>
+  </div>
+</section>
 
-    <!-- CONCURSO ELECTRODOMÉSTICOS — KV protagonista + cuadrícula -->
-    <div class="project-card reveal" style="border-radius:28px; overflow:hidden;">
-      <div style="display:grid; grid-template-columns:1.1fr 0.9fr; min-height:520px;">
-        <div style="padding:2.5rem; display:flex; flex-direction:column; justify-content:space-between;">
-          <div>
-            <p class="project-type">Trade marketing · CRM · Conversión</p>
-            <h3 class="project-title" style="margin-bottom:1.5rem;">CONCURSO DE ELECTRODOMÉSTICOS</h3>
-            <p style="font-size:0.72rem; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:#9080C0; margin-bottom:0.4rem;">Grupo A Autopartes · Ruta Mundialista · 2024 – 2025</p>
-            <p style="font-size:0.88rem; line-height:1.7; color:rgba(10,10,18,0.7); margin-bottom:1.2rem;">Campaña de conversión para distribuidores B2B con mecánica de concurso: los vendedores se segmentaron en grupos según su venta promedio, con metas individuales y premios para quienes tuvieran el mayor sobrecumplimiento. Gestioné la base de datos, la comunicación directa por WhatsApp, el dashboard de medición en Looker y la logística de entrega de premios.</p>
-            <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
-              <span style="font-size:0.7rem; padding:0.3rem 0.8rem; border-radius:100px; background:rgba(196,181,244,0.15); border:1px solid rgba(196,181,244,0.3); color:#7060B0;">CRM</span>
-              <span style="font-size:0.7rem; padding:0.3rem 0.8rem; border-radius:100px; background:rgba(196,181,244,0.15); border:1px solid rgba(196,181,244,0.3); color:#7060B0;">Looker</span>
-              <span style="font-size:0.7rem; padding:0.3rem 0.8rem; border-radius:100px; background:rgba(196,181,244,0.15); border:1px solid rgba(196,181,244,0.3); color:#7060B0;">WhatsApp masivo</span>
-              <span style="font-size:0.7rem; padding:0.3rem 0.8rem; border-radius:100px; background:rgba(196,181,244,0.15); border:1px solid rgba(196,181,244,0.3); color:#7060B0;">Segmentación</span>
-              <span style="font-size:0.7rem; padding:0.3rem 0.8rem; border-radius:100px; background:rgba(196,181,244,0.15); border:1px solid rgba(196,181,244,0.3); color:#7060B0;">Logística</span>
-            </div>
-          </div>
-          <div style="margin-top:1.5rem;">
-            <div class="result-chip" style="display:inline-flex;"><span class="result-num">+12%</span><span class="result-label">Crecimiento en sell-out</span></div>
-          </div>
-        </div>
-        <!-- KV protagonista -->
-        <div style="position:relative; background:#0a0a14; display:flex; align-items:center; justify-content:center; overflow:hidden;">
-          <img src="09.jpg" alt="Key visual — premios Ruta Mundialista" style="width:100%; height:100%; object-fit:contain; object-position:center; display:block; position:absolute; inset:0;">
-        </div>
-      </div>
-      <!-- Cuadrícula de evidencias -->
-      <div style="border-top:1px solid rgba(196,181,244,0.2); padding:2rem 2.5rem;">
-        <p class="ps-label" style="margin-bottom:1.2rem;">Proceso y resultados</p>
-        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:1rem;">
-          <div>
-            <div style="border-radius:14px; overflow:hidden; background:#fff; border:1px solid rgba(196,181,244,0.25); height:200px; display:flex; align-items:center; justify-content:center;">
-              <img src="10.png" alt="Dashboard de medición en Looker" style="width:100%; height:100%; object-fit:contain; display:block;">
-            </div>
-            <p style="font-size:0.72rem; color:rgba(10,10,18,0.5); margin-top:0.5rem;">Dashboard de medición en Looker</p>
-          </div>
-          <div>
-            <div style="border-radius:14px; overflow:hidden; background:#fff; border:1px solid rgba(196,181,244,0.25); height:200px; display:flex; align-items:center; justify-content:center;">
-              <img src="11.png" alt="Comunicación CRM por WhatsApp" style="width:100%; height:100%; object-fit:contain; display:block;">
-            </div>
-            <p style="font-size:0.72rem; color:rgba(10,10,18,0.5); margin-top:0.5rem;">Comunicación CRM personalizada por WhatsApp</p>
-          </div>
-          <div>
-            <div style="border-radius:14px; overflow:hidden; background:#fff; border:1px solid rgba(196,181,244,0.25); height:200px; display:flex; align-items:center; justify-content:center;">
-              <img src="12.jpg" alt="Entrega de premios" style="width:100%; height:100%; object-fit:cover; display:block;">
-            </div>
-            <p style="font-size:0.72rem; color:rgba(10,10,18,0.5); margin-top:0.5rem;">Entrega de premios a los ganadores</p>
-          </div>
-        </div>
-      </div>
+<!-- SOBRE MÍ -->
+<section id="sobre-mi">
+  <canvas class="about-canvas-bg" id="aboutCanvas"></canvas>
+  <div class="about-inner">
+    <p class="section-label reveal">Sobre mí</p>
+    <h2 class="section-title reveal">QUIÉN SOY</h2>
+    <div class="about-card reveal">
+      <p>Me especializo en crear campañas digitales y presenciales enfocadas en el crecimiento e identidad de marca.</p>
     </div>
-
-    <!-- JOKR — info izquierda, imagen email derecha -->
-    <div class="project-card reveal" style="display:grid; grid-template-columns:1fr 1fr; border-radius:28px; overflow:hidden; min-height:480px;">
-      <div style="padding:2.5rem; display:flex; flex-direction:column; justify-content:space-between;">
-        <div>
-          <p class="project-type">Marketing digital · Campañas 360°</p>
-          <h3 class="project-title" style="margin-bottom:1.5rem;">JOKR COLOMBIA</h3>
-          <p style="font-size:0.72rem; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:#9080C0; margin-bottom:0.4rem;">Jokr Colombia · Sep 2022 – Feb 2023</p>
-          <p style="font-size:0.88rem; line-height:1.7; color:rgba(10,10,18,0.7); margin-bottom:1.2rem;">Startup de domicilios ultrarrápidos con 8 marcas de consumo simultáneas. Creé campañas 360° mensuales por marca: email marketing, contenido para redes, historias pautadas y calendarios editoriales, con reportes visuales de resultados para cada una.</p>
-          <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:1.5rem;">
-            <span style="font-size:0.7rem; padding:0.3rem 0.8rem; border-radius:100px; background:rgba(196,181,244,0.15); border:1px solid rgba(196,181,244,0.3); color:#7060B0;">Email Marketing</span>
-            <span style="font-size:0.7rem; padding:0.3rem 0.8rem; border-radius:100px; background:rgba(196,181,244,0.15); border:1px solid rgba(196,181,244,0.3); color:#7060B0;">8 marcas</span>
-            <span style="font-size:0.7rem; padding:0.3rem 0.8rem; border-radius:100px; background:rgba(196,181,244,0.15); border:1px solid rgba(196,181,244,0.3); color:#7060B0;">Reportes</span>
-          </div>
-        </div>
-        <div style="display:flex; gap:0.7rem;">
-          <div class="result-chip" style="flex:1;"><span class="result-num">41.109</span><span class="result-label">Correos enviados</span></div>
-          <div class="result-chip" style="flex:1;"><span class="result-num">26,41%</span><span class="result-label">Tasa de apertura</span></div>
-          <div class="result-chip" style="flex:1;"><span class="result-num">8</span><span class="result-label">Marcas simultáneas</span></div>
-        </div>
-      </div>
-      <div style="position:relative; min-height:480px; background:#0d3b66; display:flex; align-items:center; justify-content:center; overflow:hidden;">
-        <img src="13.png" alt="Email Drink Friday — métricas Jokr" style="width:100%; height:100%; object-fit:contain; display:block; position:absolute; inset:0;">
-      </div>
-    </div>
-
-      </div>
+  </div>
 </section>
 
 <!-- CONTACTO -->
@@ -637,7 +602,7 @@
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
 }, { threshold: 0.12 });
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+document.querySelectorAll('.reveal, .reveal-step').forEach(el => observer.observe(el));
 </script>
 </body>
 </html>
