@@ -603,6 +603,98 @@ const observer = new IntersectionObserver((entries) => {
   entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
 }, { threshold: 0.12 });
 document.querySelectorAll('.reveal, .reveal-step').forEach(el => observer.observe(el));
+
+// ── DATOS EDITABLES DESDE GOOGLE SHEETS (imágenes de Drive + métricas) ──
+(function() {
+  const SHEET_ID = '18Ok96hnJYXDejr10M5-_LuvypbbgxISQt0qXdSa7C78';
+
+  function driveId(url) {
+    if (!url) return null;
+    const m = url.match(/\/d\/([\w-]+)/) || url.match(/[?&]id=([\w-]+)/);
+    return m ? m[1] : null;
+  }
+  function imgFromDrive(url, w) {
+    const id = driveId(url);
+    return id ? `https://lh3.googleusercontent.com/d/${id}=w${w}` : null;
+  }
+  function imgFallback(url, w) {
+    const id = driveId(url);
+    return id ? `https://drive.google.com/thumbnail?id=${id}&sz=w${w}` : '';
+  }
+
+  function parseCSV(text) {
+    const rows = []; let row = [], field = '', inQuotes = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (inQuotes) {
+        if (c === '"') { if (text[i+1] === '"') { field += '"'; i++; } else inQuotes = false; }
+        else field += c;
+      } else {
+        if (c === '"') inQuotes = true;
+        else if (c === ',') { row.push(field); field = ''; }
+        else if (c === '\n') { row.push(field); rows.push(row); row = []; field = ''; }
+        else if (c === '\r') { /* skip */ }
+        else field += c;
+      }
+    }
+    if (field.length || row.length) { row.push(field); rows.push(row); }
+    return rows.filter(r => r.length && r.some(c => c.trim() !== ''));
+  }
+
+  async function fetchSheet(tab) {
+    const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(tab)}`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('No se pudo leer la hoja ' + tab);
+    const rows = parseCSV(await res.text());
+    if (!rows.length) return [];
+    const headers = rows[0].map(h => h.trim().toLowerCase());
+    return rows.slice(1).map(r => {
+      const obj = {};
+      headers.forEach((h, i) => obj[h] = (r[i] || '').trim());
+      return obj;
+    });
+  }
+
+  function applySteps(card, data) {
+    if (!card) return;
+    const stepRows = card.querySelectorAll('.step-row');
+    data.sort((a, b) => (parseInt(a.paso) || 0) - (parseInt(b.paso) || 0));
+    data.forEach((d, i) => {
+      const row = stepRows[i];
+      if (!row) return;
+      if (d.titulo) row.querySelector('.step-text h4').textContent = d.titulo;
+      if (d.texto) row.querySelector('.step-text p').textContent = d.texto;
+      const imgUrl = imgFromDrive(d.imagen, 300);
+      if (imgUrl) {
+        const media = row.querySelector('.step-media');
+        media.innerHTML = '';
+        const img = document.createElement('img');
+        img.alt = d.titulo || '';
+        img.src = imgUrl;
+        img.onerror = function() { this.onerror = null; this.src = imgFallback(d.imagen, 300); };
+        media.appendChild(img);
+      }
+    });
+  }
+
+  function applyResultados(card, data) {
+    if (!card) return;
+    const chips = card.querySelectorAll('.result-chip');
+    data.forEach((d, i) => {
+      const chip = chips[i];
+      if (!chip) return;
+      if (d.valor) chip.querySelector('.result-num').textContent = d.valor;
+      if (d.label) chip.querySelector('.result-label').textContent = d.label;
+    });
+  }
+
+  const cards = document.querySelectorAll('#proyectos .project-card');
+  const biancaCard = cards[0], ggCard = cards[1];
+
+  fetchSheet('BiancaDru').then(d => applySteps(biancaCard, d)).catch(e => console.warn(e));
+  fetchSheet('BiancaDruResultados').then(d => applyResultados(biancaCard, d)).catch(e => console.warn(e));
+  fetchSheet('GGClothes').then(d => applySteps(ggCard, d)).catch(e => console.warn(e));
+})();
 </script>
 </body>
 </html>
